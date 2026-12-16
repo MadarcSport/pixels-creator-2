@@ -153,7 +153,7 @@ export function ThreeJsSection({ preview = false }: ThreeJsSectionProps) {
             )}
             {!preview && activeProject.githubUrl && (
               <a
-                className="button secondary github-button"
+                className="button secondary project-icon-button"
                 href={activeProject.githubUrl}
                 target="_blank"
                 rel="noreferrer"

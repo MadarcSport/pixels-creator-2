@@ -93,6 +93,7 @@
 #my-stack,
 #ecommerce,
 #featured-project,
+#figma,
 #resume {
   scroll-margin-top: 9rem;
 }
@@ -665,13 +666,13 @@ main {
   gap: 0.55rem;
 }
 
-.github-button {
+.project-icon-button {
   width: 3rem;
   min-width: 3rem;
   padding: 0;
 }
 
-.github-button svg {
+.project-icon-button svg {
   display: block;
   width: 1.5rem;
   height: 1.5rem;

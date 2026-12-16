@@ -1,0 +1,70 @@
+.figma-section {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.figma-section h2,
+.figma-copy h1 {
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.figma-section h2 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.figma-copy h1 {
+  margin: 1rem 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.figma-project {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.figma-project h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.figma-button {
+  background-color: #fff;
+}
+
+@media (min-width: 48rem) {
+  .figma-project {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .figma-project-copy {
+    order: -1;
+  }
+}
+
+.figma-copy p {
+  max-width: 42ch;
+  margin: 0;
+  color: rgba(248, 244, 238, 0.68);
+  line-height: 1.8;
+}
+
+.figma-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.figma-page .site-nav {
+  flex-wrap: wrap;
+}

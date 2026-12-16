@@ -46,6 +46,11 @@ npm run dev
 
 The application will open at `http://localhost:5173/`
 
+The top navigation's Figma link jumps to the homepage Figma section. From there,
+`/figma` showcases the Quantum Pulse and Pulsius Store mockups with links to their
+live websites and original Figma designs.
+Add future projects to the project list in [FigmaPage.tsx](src/components/FigmaPage.tsx).
+
 ### Build for Production
 
 ```bash

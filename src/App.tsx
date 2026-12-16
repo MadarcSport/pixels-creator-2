@@ -6,6 +6,7 @@ import { EcommerceSection } from "./components/EcommerceSection";
 import { ThreeJsSection } from "./components/ThreeJsSection";
 import { Scene3d_3 } from "./components/Scene3d_3";
 import { Footer } from "./components/Footer";
+import { FigmaSection } from "./components/FigmaSection";
 import { ResumeSection } from "./components/ResumeSection";
 import { brandLogoUrl } from "./data/branding";
 
@@ -102,6 +103,9 @@ function App() {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Threejs
+          </a>
+          <a href="#figma" onClick={() => setIsMobileMenuOpen(false)}>
+            Figma
           </a>
           <a href="#resume" onClick={() => setIsMobileMenuOpen(false)}>
             My resume
@@ -225,6 +229,8 @@ function App() {
         <ThreeJsSection preview />
 
         <Scene3d_3 />
+
+        <FigmaSection />
 
         <ResumeSection />
       </main>
