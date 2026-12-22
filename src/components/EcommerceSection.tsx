@@ -67,9 +67,9 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
         <div>
           {/* <span className="eyebrow">Product development</span> */}
           {preview ? (
-            <h2 id="ecommerce-title">Ecommerce</h2>
+            <h2 id="ecommerce-title">Brand Creation</h2>
           ) : (
-            <h1 id="ecommerce-title">Ecommerce</h1>
+            <h1 id="ecommerce-title">Brand Creation</h1>
           )}
         </div>
       </div>

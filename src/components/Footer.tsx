@@ -136,30 +136,6 @@ export function Footer() {
                 </svg>
               </span>
             </a>
-
-            <a
-              className="footer-contact-item footer-social-link footer-social-link-upwork"
-              href="https://www.upwork.com/freelancers/~01050e4a7f6e8f97f0?mp_source=share"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Upwork profile"
-              title="Upwork"
-            >
-              <span className="footer-icon footer-icon-upwork">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 18v-7a3 3 0 0 1 6 0v7" />
-                  <path d="M12 18v-7a3 3 0 1 1 3 3h-3" />
-                </svg>
-              </span>
-            </a>
           </div>
         </address>
       </div>

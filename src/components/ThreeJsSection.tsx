@@ -47,9 +47,9 @@ export function ThreeJsSection({ preview = false }: ThreeJsSectionProps) {
         <div>
           {/* <span className="eyebrow">Interactive experiments</span> */}
           {preview ? (
-            <h2 id="featured-labs-title">3D art - Three.js Labs</h2>
+            <h2 id="featured-labs-title">3D Art &amp; Code</h2>
           ) : (
-            <h1 id="featured-labs-title">Three.js Labs</h1>
+            <h1 id="featured-labs-title">3D Art &amp; Code</h1>
           )}
         </div>
       </div>

@@ -1212,20 +1212,9 @@ main {
   background: #ffffff;
 }
 
-.footer-icon-upwork {
-  border-color: #14a800;
-  color: #ffffff;
-  background: #14a800;
-}
-
 .footer-social-link:hover .footer-icon-github {
   border-color: #f2f2f2;
   background: #f2f2f2;
-}
-
-.footer-social-link:hover .footer-icon-upwork {
-  border-color: #118a00;
-  background: #118a00;
 }
 
 .footer-contact a:hover {

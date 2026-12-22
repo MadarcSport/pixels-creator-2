@@ -26,6 +26,20 @@ export const featuredProjects: FeaturedProject[] = [
     githubUrl: "https://github.com/MadarcSport/quantum-pulse",
   },
   {
+    title: "Capsule Organizer",
+    summary:
+      "An interactive 3D product experience for a coffee capsule organizer, presented as a prototype storefront with customizable finishes.",
+    tags: ["Interactive 3D", "Product showcase", "Prototype store"],
+    url: "https://capsule-holder.vercel.app/",
+    thumbnailUrl:
+      "https://res.cloudinary.com/db7i9febj/image/upload/v1797963768/nespressoThumb1_1_d7mias.png",
+    previewType: "video",
+    previewUrl:
+      "https://res.cloudinary.com/db7i9febj/video/upload/v1797963507/nespressoVids_mkaypt.webm",
+    previewTitle: "Capsule Organizer project preview video",
+    githubUrl: "https://github.com/MadarcSport/capsule_holder",
+  },
+  {
     title: "Street Wall",
     summary:
       "Explore Street Wall, another live web project. Open the full experience to see it in its intended layout and interact with the complete site.",
