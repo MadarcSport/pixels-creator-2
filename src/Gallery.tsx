@@ -127,7 +127,22 @@ export default function Gallery({route,fr}: {route:string,fr:boolean}) {
       <div className="pc-row"><a target="_blank" rel="noopener noreferrer" title={t("Ouvre un nouvel onglet", "Opens in a new tab")} href="https://www.youtube.com/watch?v=g6cuu6isGGc">{t("Développement produit en Chine","Product development in China")} ↗</a>
         <Link to={"/work/madarc-sport"+suffix}>Madarc Sport ↗</Link></div>
       <div className="pc-products">{ecommerceProducts.map((item,i) =>
-        <a key={item.asin} href={item.url}><img loading="lazy" src={item.imageUrl.replace(/images\/W\/[^/]+\//,"images/")} alt=""/>{products[i]} ↗</a>)}</div>
+        <a key={item.asin} href={item.url}><img
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          src={item.imageUrl}
+          alt=""
+          onError={event => {
+            const image = event.currentTarget;
+            if (image.dataset.retried) {
+              image.hidden = true;
+              image.style.display = "none";
+              return;
+            }
+            image.dataset.retried = "true";
+            image.src = item.imageUrl.replace("._AC_SL1500_", "");
+          }}
+        />{products[i]} ↗</a>)}</div>
       <h2>{t("Identités de marque","Brand identities")}</h2>
       <div className="pc-grid">{brandIdentities.map(brand => <article key={brand.id}>
         <div className="pc-pair">{brand.productUrls.map((url,i) => <img key={url} src={url} loading="lazy" alt={brand.name+" · "+(i+1)}/>)}</div>
