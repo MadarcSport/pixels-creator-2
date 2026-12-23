@@ -1,12 +1,18 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { cases } from "./cases";
 import { brandLogoUrl } from "./data/branding";
+import { Portrait, Coverage, Timeline } from "./Profile";
+import QuotePreview from "./QuotePreview";
+import StudyDetails from "./StudyDetails";
+import { sections } from "./sections";
 import "./portfolio.css";
+
+const Gallery = lazy(() => import("./Gallery"));
 
 const cv = "/Marc-Toubia-Resume.pdf";
 const mail = "marctoubia2@gmail.com";
-const language = () => {
+const language = (): "en" | "fr" => {
   const query = new URLSearchParams(location.search).get("lang");
   if (query === "fr" || query === "en") return query;
   try {
@@ -20,12 +26,7 @@ function Artwork({ item, fr, eager = false }: {
   item: typeof cases[number], fr: boolean, eager?: boolean
 }) {
   const [failed, setFailed] = useState(false);
-  if (!item.image) return <div className="pc-flow" aria-hidden="true">
-    <strong>AC Config</strong>
-    <span>01　{fr ? "Client" : "Customer"}　✓</span>
-    <span>02　{fr ? "Pièces" : "Rooms"}　✓</span>
-    <span>03　{fr ? "Devis" : "Quote"}　↓ PDF</span>
-  </div>;
+  if (!item.image) return <QuotePreview fr={fr}/>;
   if (failed) return <strong className="pc-fallback">{item.name}</strong>;
   return <img alt="" loading={eager ? "eager" : "lazy"} decoding="async"
     src={item.image.replace("/upload/", "/upload/f_auto,q_auto,w_1080/")}
@@ -42,10 +43,13 @@ export default function Portfolio() {
   const featured = cases[index];
   const project = cases.find(item => item.slug === slug);
   const home = pathname === "/";
-  const missing = !project && !home;
-  const intro = t("Je conçois des produits physiques et des applications web, du premier prototype à la mise sur le marché.", "I design physical products and build web applications, from the first prototype to launch.");
-  const title = project?.name ?? (home ? "Product Builder & Creative Developer" : "404");
-  const description = project?.[lang].summary ?? intro;
+  const route = pathname.replace(/\/$/, "");
+  const section = Object.hasOwn(sections, route) ? sections[route] : undefined;
+  const suffix = "?lang=" + lang;
+  const missing = !project && !home && !section;
+  const intro = t("J’ai travaillé avec des fabricants en Chine pour lancer mes produits aux États-Unis. Aujourd’hui, je développe aussi des applications B2B et des configurateurs 3D.", "I worked with manufacturers in China to launch my own products in the US. Today I also build B2B applications and interactive 3D configurators.");
+  const title = project?.name ?? section?.[fr ? 0 : 1] ?? (home ? "Product Builder & Creative Developer" : "404");
+  const description = project?.[lang].summary ?? (section ? title + " · Marc Toubia · Pixels Creator Lab" : intro);
   const work = t("Projets", "Work");
   const about = t("Parcours", "About");
   const path = (id: string) => "/work/" + id + "?lang=" + lang;
@@ -59,6 +63,8 @@ export default function Portfolio() {
     document.title = title + " | Marc Toubia · Pixels Creator";
     const meta = document.querySelector('meta[name="description"]');
     const original = meta?.getAttribute("content");
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
     meta?.setAttribute("content", description);
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
@@ -76,7 +82,7 @@ export default function Portfolio() {
       <nav>
         <Link to={root+"#work"}>{work}</Link>
         <Link to={root+"#about"}>{about}</Link>
-        <Link to="/lab">Creative Lab</Link>
+        <Link to={"/lab"+suffix}>Creative Lab</Link>
         <Link to={root+"#contact"}>Contact</Link>
       </nav>
       <Link lang={other} to={pathname+"?lang="+other+hash} aria-label={t("Switch to English", "Passer en français")}>{other.toUpperCase()}</Link>
@@ -86,7 +92,7 @@ export default function Portfolio() {
       {home && <>
         <section className="pc-wrap pc-hero">
           <div>
-            <small><i/> {t("Ouvert aux opportunités", "Open to opportunities")} · France</small>
+            <div className="pc-id"><Portrait badge/><small><i/> {t("Ouvert aux opportunités", "Open to opportunities")} · France</small></div>
             <h1>Product Builder<br/><em>&amp; Creative Developer</em></h1>
             <p>{intro}</p>
             <div className="pc-row">
@@ -117,35 +123,48 @@ export default function Portfolio() {
                 <span>{item.skills}</span>
               </Link>)}
             </div>
+            <Coverage fr={fr}/>
           </div>
         </section>
-        <section className="pc-wrap pc-grid pc-block" id="about">
+        <section className="pc-wrap pc-grid pc-block pc-profile" id="about">
+          <Portrait/>
           <div><small>Pixels Creator Lab · {t("Depuis", "Since")} 2018</small>
             <h2>{t("Mon parcours", "About me")}</h2>
             <p>{t("Je suis Marc Toubia, designer et développeur basé à Salon-de-Provence. En Chine, j’ai travaillé directement avec des fabricants pour transformer mes dessins en produits vendus aux États-Unis.", "I’m Marc Toubia, a designer and developer based in Salon-de-Provence, France. In China, I worked directly with manufacturers to turn my sketches into products sold in the US.")}</p>
-            <p>{t("J’y ai aussi animé des ateliers d’art et d’informatique pour enfants le samedi. Aujourd’hui, je cherche à rejoindre une équipe produit en France, sur place ou à distance.", "I also ran Saturday art and computer workshops for children there. I’m looking to join a product team in France and am open to relocation or remote work.")}</p>
+            <p>{t("Chez Pixels Creator Lab, je passe du croquis au prototype, puis à l’interface qui permet de découvrir le produit. Je cherche à rejoindre une équipe produit en France et je suis mobile ou disponible à distance.", "At Pixels Creator Lab, I work from the first sketch to the prototype and the interface that lets people explore it. I’m looking to join a product team in France and am open to relocation or remote work.")}</p>
             <p>{t("Français natif · Anglais courant · Mandarin intermédiaire", "Native French · Fluent English · Intermediate Mandarin")}</p>
           </div>
+        </section>
+        <section className="pc-wrap pc-grid pc-block pc-career" id="expertise">
+          <Timeline fr={fr}/>
           <div className="pc-list">
             <h3>{t("Compétences", "Expertise")}</h3>
             {cases.map(item => <Link key={item.slug} to={path(item.slug)}>{item.skills} ↗</Link>)}
-            <Link to="/my-stack">{t("Tous mes outils", "Full toolkit")} ↗</Link>
-            <Link to="/threejs">Three.js Lab ↗</Link>
-            <Link to="/figma">UX/UI · Figma ↗</Link>
+            <Link to={"/my-stack"+suffix}>{t("Tous mes outils", "Full toolkit")} ↗</Link>
+            <Link to={"/threejs"+suffix}>Three.js Lab ↗</Link>
+            <Link to={"/figma"+suffix}>UX/UI · Figma ↗</Link>
           </div>
         </section>
       </>}
+      {section && <section className="pc-wrap pc-block pc-gallery">
+        <h1>{title}</h1>
+        <Suspense fallback={<p role="status">{t("Chargement…","Loading…")}</p>}>
+          <Gallery key={route} route={route} fr={fr}/>
+        </Suspense>
+      </section>}
       {project && <article className="pc-wrap pc-block">
         <Link to={root+"#work"}>← {work}</Link>
         <h1>{project.name}</h1>
         <small>{project[lang].field} · {project[lang].status}</small>
+        <p>{project[lang].summary}</p>
         <div className="pc-grid pc-story">
           <div>
             <div className={"pc-art "+project.slug}>
-              {project.video ? <video controls playsInline muted preload="none" poster={project.image}
+              {project.slug === "ac-config" ? <QuotePreview fr={fr} interactive/> : project.video ? <video controls playsInline muted preload="none" poster={project.image}
                 aria-label={project[lang].summary} src={project.video}/> :
                 <Artwork key={project.slug} item={project} fr={fr} eager/>}
             </div>
+            {project.slug === "ac-config" && <p>{t("Maquette interactive · Sélectionnez une pièce pour voir ses mesures fictives.", "Interactive mockup · Select a room to see its sample measurements.")}</p>}
             <p>{project.skills}</p>
           </div>
           <div>
@@ -153,9 +172,10 @@ export default function Portfolio() {
               <h3>{(fr ? ["Le défi","Mon travail","Résultat"] : ["Challenge","My contribution","Result"])[i]}</h3>
               <p>{project[lang][field]}</p>
             </section>)}
-            <div className="pc-row">{project.links.map(([label,url]) => <a key={url} href={url}>{label} ↗</a>)}</div>
+            <div className="pc-row">{project.links.map(([label,url]) => <a key={url} href={url.startsWith("/") ? url+suffix : url}>{fr && label==="Demo" ? "Démo" : label} ↗</a>)}</div>
           </div>
         </div>
+        <StudyDetails slug={project.slug} fr={fr}/>
       </article>}
       {missing && <section className="pc-wrap pc-block"><h1>404</h1>
         <p>{t("Cette page est introuvable.", "This page could not be found.")}</p>

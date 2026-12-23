@@ -46,7 +46,7 @@ function ApplyEnvironmentIntensity({ intensity }: { intensity: number }) {
   return null;
 }
 
-export default function HeroThreeCanvas() {
+export default function HeroThreeCanvas({fr=false}: {fr?:boolean}) {
   const boardControlRef = useRef<BoardControlHandle>(null);
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -82,10 +82,10 @@ export default function HeroThreeCanvas() {
           className="hero-three-turn-on"
           onClick={() => boardControlRef.current?.turnOn()}
         >
-          Turn On
+          {fr ? "Allumer la carte mère" : "Power on motherboard"}
         </button>
       </div>
-      <div className="hero-three-canvas" aria-label="Three.js animated canvas">
+      <div className="hero-three-canvas" aria-label={fr ? "Carte mère animée" : "Animated motherboard"}>
         <Canvas
           camera={cameraConfig}
           dpr={[1, 2]}

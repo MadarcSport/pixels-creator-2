@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 /** Load once near the viewport, then keep the scene mounted while scrolling. */
-export function DeferredScene({ children }: { children: ReactNode }) {
+export function DeferredScene({ children, fr=false }: { children: ReactNode, fr?:boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
 
@@ -33,7 +33,7 @@ export function DeferredScene({ children }: { children: ReactNode }) {
   return (
     <div ref={containerRef} style={{ width: "100%", height: "100%" }}>
       {isNearViewport && (
-        <Suspense fallback={<p role="status">Loading 3D preview…</p>}>
+        <Suspense fallback={<p role="status">{fr ? "Chargement de la scène…" : "Loading 3D preview…"}</p>}>
           {children}
         </Suspense>
       )}

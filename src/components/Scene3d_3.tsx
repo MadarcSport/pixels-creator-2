@@ -36,7 +36,9 @@ const materialOptions: {
   },
 ];
 
-export function Scene3d_3() {
+export function Scene3d_3({fr=false}: {fr?:boolean}) {
+  const local = (option: typeof materialOptions[number]) =>
+    fr ? ({copper:"Cuivre",gold:"Or",iron:"Fer",ironBlack:"Fer noir"})[option.id] : option.label;
   const [viewMode, setViewMode] = useState<"shaders" | "pbr">("shaders");
   const [surface, setSurface] = useState<ShowcaseMaterial>("copper");
   const selectedMaterial = materialOptions.find(
@@ -54,7 +56,7 @@ export function Scene3d_3() {
           id="material-showcase-title"
           className="material-showcase-mode-toggle"
           role="tablist"
-          aria-label="Choose material showcase mode"
+          aria-label={fr ? "Mode de présentation" : "Choose material showcase mode"}
         >
           <button
             type="button"
@@ -72,7 +74,7 @@ export function Scene3d_3() {
             className="material-showcase-mode-button"
             onClick={() => setViewMode("pbr")}
           >
-            PBR mat
+            {fr ? "Textures PBR" : "PBR maps"}
           </button>
         </div>
         {/* <p>
@@ -90,23 +92,23 @@ export function Scene3d_3() {
               ? "material-showcase-view--active"
               : "material-showcase-view--inactive"
           }`}
-          aria-hidden={viewMode !== "shaders"}
+          hidden={viewMode !== "shaders"}
         >
           <>
             <div
               className="material-showcase-canvas"
               role="img"
-              aria-label={`${selectedMaterial.label} shader on an interactive 3D sphere. Drag to orbit; use the buttons below to change material.`}
+              aria-label={fr ? "Sphère interactive · "+local(selectedMaterial) : `${selectedMaterial.label} shader on an interactive 3D sphere. Drag to orbit; use the buttons below to change material.`}
             >
-              <DeferredScene>
+              {viewMode==="shaders" && <DeferredScene fr={fr}>
                 <Scene3d_3Canvas surface={surface} />
-              </DeferredScene>
+              </DeferredScene>}
             </div>
 
             <div
               className="material-showcase-controls"
               role="group"
-              aria-label="Choose a surface material"
+              aria-label={fr ? "Choisir une matière" : "Choose a surface material"}
             >
               {materialOptions.map((option) => (
                 <button
@@ -120,12 +122,12 @@ export function Scene3d_3() {
                     className={`material-showcase-swatch material-showcase-swatch--${option.id}`}
                     aria-hidden="true"
                   />
-                  {option.label}
+                  {local(option)}
                 </button>
               ))}
             </div>
             <p className="material-showcase-hint">
-              Drag to explore the reflections · Select a surface to compare
+              {fr ? "Faites glisser la sphère pour explorer les reflets. Choisissez une matière pour comparer." : "Drag to explore the reflections · Select a surface to compare"}
             </p>
           </>
         </div>
@@ -136,9 +138,9 @@ export function Scene3d_3() {
               ? "material-showcase-view--active"
               : "material-showcase-view--inactive"
           }`}
-          aria-hidden={viewMode !== "pbr"}
+          hidden={viewMode !== "pbr"}
         >
-          <PbrMatCarousel />
+          <PbrMatCarousel fr={fr}/>
         </div>
       </div>
     </section>

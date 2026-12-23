@@ -1,6 +1,42 @@
 {
   "rewrites": [
     {
+      "source": "/lab",
+      "destination": "/lab/index.html"
+    },
+    {
+      "source": "/threejs",
+      "destination": "/threejs/index.html"
+    },
+    {
+      "source": "/figma",
+      "destination": "/figma/index.html"
+    },
+    {
+      "source": "/ecommerce",
+      "destination": "/ecommerce/index.html"
+    },
+    {
+      "source": "/my-stack",
+      "destination": "/my-stack/index.html"
+    },
+    {
+      "source": "/work/ac-config",
+      "destination": "/work/ac-config/index.html"
+    },
+    {
+      "source": "/work/capsule-organizer",
+      "destination": "/work/capsule-organizer/index.html"
+    },
+    {
+      "source": "/work/madarc-sport",
+      "destination": "/work/madarc-sport/index.html"
+    },
+    {
+      "source": "/work/quantum-sector",
+      "destination": "/work/quantum-sector/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

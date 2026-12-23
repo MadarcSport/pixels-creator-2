@@ -39,21 +39,20 @@
 .pc-show button { background: #383946; color: white; width: 44px; height: 44px; padding: 0; font-size: 1.3rem; }
 .pc-show button:hover { color: var(--lime); }
 .pc-art {
-  display: grid; place-items: center; position: relative; overflow: hidden;
+  display: grid; grid-template-columns:minmax(0,1fr); place-items: center; position: relative; overflow: hidden;
   border-radius: 1rem; aspect-ratio: 16/10; background: #dedaf9; color: #161620;
 }
 .pc-show .pc-art { aspect-ratio: 1.2; }
 .pc-art img,.pc-art video { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
 .pc-art video,.pc .madarc-sport img,.pc .quantum-sector img { object-fit: contain; }
 .pc-art video { background: black; }
-.pc .madarc-sport { background: white; }
 .pc .madarc-sport img { padding: 4%; }
 .pc-card:hover img,.pc-show a:hover img { transform: scale(1.04); }
 .pc-fallback { font-size: 1.6rem; }
 .pc .ac-config { background: linear-gradient(135deg,#2346ac,#87d9fb); }
-.pc-flow { display: grid; gap: .5em; width: 60%; padding: 5%; background: white; border-radius: 1em; box-shadow: 0 15px 40px #0f1b5040; transform: rotate(-5deg); font-size: clamp(.68rem,1.2vw,1.15rem); }
-.pc-flow span { padding: .35em .6em; background: #eef4ff; border-radius: .4em; }
-.pc-flow span:last-child { background: #193ca6; color: white; }
+
+
+
 .pc-block,.pc-paper { padding-block: var(--pad); }
 .pc-paper { color: #171820; background: #f4f3ed; }
 .pc-card small { margin: 1.4rem 0 .75rem; }
@@ -75,7 +74,78 @@
   .pc-show .pc-art { aspect-ratio: 16/10; }
   .pc-row { font-size: .9rem; }
   .pc .pc-pill { padding: .78rem 1rem; }
-  .pc-flow { font-size: clamp(.63rem,2.7vw,1rem); }
+
 }
 
 .pc main { width: 100%; padding: 0; margin: 0; }
+
+.pc-id { display:flex; align-items:center; gap:1rem; }
+.pc-id small { margin:0; }
+.portrait { display:block; object-fit:cover; background:#282931; }
+.pc-id .portrait { width:64px; height:64px; flex:none; border-radius:50%; border:2px solid #e6e3db; }
+.pc-profile { align-items:center; }
+.pc-profile .portrait { width:min(100%,480px); height:auto; aspect-ratio: 1 / 1.15; border-radius:1.6rem; }
+.pc .initials { display:grid; place-items:center; color:var(--lime); }
+.pc-career,.pc-detail { border-top:var(--rule); }
+.timeline div { padding:1.1rem 0; border-bottom:var(--rule); max-width:42ch; }
+.timeline small,.pc-detail small { color:var(--lime); margin:0 0 .4rem; }
+.coverage { margin-top:var(--pad); border-top:1px solid #17182044; padding-top:2rem; }
+.coverage strong { margin-right:auto; max-width:38ch; }
+.coverage a { font:600 clamp(1.25rem,2.1vw,2rem) Georgia,serif; letter-spacing:-.04em; }
+.pc .madarc-sport { background:radial-gradient(ellipse at 60% 10%,#fff5db,#e7d2ab); }
+.pc .madarc-sport img { mix-blend-mode:multiply; transform:rotate(-8deg); }
+.pc-card:hover .madarc-sport img { transform:rotate(-4deg) scale(1.05); }
+.pc .ac-config { container-type:inline-size; background:linear-gradient(140deg,#193987,#5889d9 55%,#a7def9); }
+.quote-demo { width:86%; background:#fff; border-radius:1em; overflow:hidden; font-size:clamp(.65rem,2.55cqw,1.3rem); color:#172344; box-shadow:0 1.5em 3em #122c674d; }
+.quote-head,.quote-body { display:flex; align-items:center; justify-content:space-between; padding:.75em 1.1em; }
+.quote-body { gap:.8em; background:#eef4fc; }
+.rooms { display:grid; gap:.3em; width:34%; }
+.rooms span,.rooms button { color:#172344; text-align:left; font:inherit; border:0; background:white; padding:.75em; border-radius:.4em; }
+.rooms .active,.rooms button[aria-pressed=true] { background:#204ba1; color:#fff; }
+.rooms button:hover { text-decoration:underline; }
+.plan { flex:1; display:grid; grid-template-columns:1.5fr 1fr; height:11em; gap:.18em; border:.22em solid #263d64; background:#263d64; transform:skewY(-5deg); box-shadow:0 .45em #8394ab; }
+.plan span { display:grid; place-items:center; background:white; }
+.plan span:first-child { grid-row:span 2; }
+.plan .active { background:#c5e1ff; box-shadow:inset 0 0 0 .28em #5385d9; }
+.pc-detail { margin-top:clamp(2rem,4vw,4rem); padding-top:clamp(2rem,4vw,4rem); }
+.pc-detail table { width:100%; max-width:48rem; border-collapse:collapse; text-align:left; }
+.pc-detail :is(th,td) { padding:.85rem .3rem; border-bottom:var(--rule); }
+.pc-detail td:last-child,.pc-gallery a,.pc-next { color:var(--lime); }
+.pc .pc-next { display:inline-block; margin-top:3rem; font-size:1.2rem; color:var(--lime); }
+.pc-steps { display:grid; gap:2rem; grid-template-columns:repeat(3,1fr); }
+.pc-steps strong { font-size:1.3rem; }
+.pc-detail img,.pc-detail video,.pc-gallery article img,.pc-gallery video,.pc-products img {
+  width:100%; display:block; height:auto; border-radius:1rem; object-fit:contain; background:#1b1d26;
+}
+.pc-gallery article img,.pc-gallery video { aspect-ratio:4/3; margin-bottom:1.25rem; }
+.pc-gallery .pc-row { gap:1.2rem; }
+.pc-gallery .gallery-links { border-block:var(--rule); padding:1.4rem 0; margin:2rem 0; }
+.pc-gallery .pc-row button { min-height:44px; color:white; background:#303342; }
+.pc-gallery .pc-row button[aria-pressed=true] { color:#101117; background:var(--lime); }
+.pc-canvas { height:clamp(310px,50vw,560px); margin-block:2rem; }
+.pc-gallery [hidden] { display:none !important; }
+.pc-products { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:1rem; margin:2rem 0 4rem; }
+.pc-products img { aspect-ratio:1; background:white; margin-bottom:.75rem; }
+.pc-pair { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.pc-gallery .pc-pair img { aspect-ratio:1; }
+.pc-gallery h1,.pc-story p,.pc-card h3 { overflow-wrap:anywhere; }
+.pc-profile h2 { margin-bottom:.5em; }
+.pc a.pc-pill { transition:transform .18s ease; }
+.pc a.pc-pill:hover { transform:translateY(-2px); }
+@media (max-width:820px) {
+  .pc-profile .portrait { width:min(74%,320px); }
+  .pc-steps { grid-template-columns:1fr; gap:1rem; }
+  .pc-id .portrait { width:50px; height:50px; }
+  .pc-id small { font-size:.66rem; }
+  .pc-story .ac-config { aspect-ratio:1.32; }
+  .pc-story .quote-demo { width:94%; font-size:clamp(.66rem,3cqw,1rem); }
+  .rooms button { min-height:40px; }
+  .pc-detail table { font-size:.92rem; }
+}
+@media (max-width:400px) {
+  .pc-show .ac-config,.pc-card .ac-config { aspect-ratio:1.32; }
+  .quote-demo { width:94%; font-size:.59rem; }
+  .pc-hero .pc-row { font-size:.82rem; gap:.65rem; }
+  .pc .pc-pill { padding:.76rem .9rem; }
+  .pc-story .ac-config { aspect-ratio:auto; padding:1rem 0; }
+}

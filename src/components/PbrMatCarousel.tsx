@@ -26,7 +26,8 @@ const pbrImages: CarouselImage[] = [
   },
 ];
 
-export function PbrMatCarousel() {
+export function PbrMatCarousel({fr=false}: {fr?:boolean}) {
+  const label = (item:CarouselImage) => fr ? ["Albédo","Normales","Rugosité","Métallicité"][pbrImages.indexOf(item)] : item.title;
   const [activeIndex, setActiveIndex] = useState(0);
   const activeImage = pbrImages[activeIndex];
 
@@ -71,12 +72,12 @@ export function PbrMatCarousel() {
   };
 
   return (
-    <section className="pbr-carousel" aria-label="PBR texture maps showcase">
+    <section className="pbr-carousel" aria-label={fr ? "Textures PBR" : "PBR texture maps showcase"}>
       <div
         className="pbr-carousel-stage"
         tabIndex={0}
         onKeyDown={onStageKeyDown}
-        aria-label="Texture map carousel. Use left and right arrow keys to navigate."
+        aria-label={fr ? "Textures · Utilisez les flèches gauche et droite." : "Texture map carousel. Use left and right arrow keys to navigate."}
       >
         {pbrImages.map((image, index) => {
           const offset = getRelativeOffset(index);
@@ -106,10 +107,11 @@ export function PbrMatCarousel() {
                 pointerEvents: isFar ? "none" : "auto",
               }}
               onClick={() => setActiveIndex(index)}
-              aria-label={`Show ${image.title}`}
+              aria-label={(fr ? "Afficher " : "Show ") + label(image)}
+              tabIndex={isFar ? -1 : 0}
               aria-hidden={isFar}
             >
-              <img src={image.src} alt={image.title} loading="lazy" />
+              <img src={image.src} alt={label(image)} loading="lazy" />
             </button>
           );
         })}
@@ -118,7 +120,7 @@ export function PbrMatCarousel() {
           type="button"
           className="pbr-carousel-arrow pbr-carousel-arrow--left"
           onClick={goPrevious}
-          aria-label="Show previous map"
+          aria-label={fr ? "Texture précédente" : "Show previous map"}
         >
           {"<"}
         </button>
@@ -126,14 +128,14 @@ export function PbrMatCarousel() {
           type="button"
           className="pbr-carousel-arrow pbr-carousel-arrow--right"
           onClick={goNext}
-          aria-label="Show next map"
+          aria-label={fr ? "Texture suivante" : "Show next map"}
         >
           {">"}
         </button>
       </div>
 
       <div className="pbr-carousel-meta" aria-live="polite" aria-atomic="true">
-        <p className="pbr-carousel-title">{activeImage.title}</p>
+        <p className="pbr-carousel-title">{label(activeImage)}</p>
       </div>
     </section>
   );
