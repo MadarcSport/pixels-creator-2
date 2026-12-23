@@ -83,8 +83,8 @@ export default function Gallery({route,fr}: {route:string,fr:boolean}) {
         <img src={art.imageUrl} alt={t("Réfrigérateur Roundy aux angles arrondis",art.imageAlt)}/>
         <div><small>{t("Étude de forme","Form study")}</small><h3>Roundy</h3>
           <p>{t("J’ai repensé la silhouette d’un réfrigérateur en remplaçant ses arêtes par des courbes continues.",art.description)}</p>
-          <a href={"https://www.youtube.com/watch?v="+art.youtubeId}>{t("Voir la vidéo","Watch video")} ↗</a>
-          <p><a href="https://www.youtube.com/watch?v=vPJeupeIjw4">{t("Mon journal vidéo","My video diary")} ↗</a></p>
+          <a target="_blank" rel="noopener noreferrer" title={t("Ouvre un nouvel onglet", "Opens in a new tab")} href={"https://www.youtube.com/watch?v="+art.youtubeId}>{t("Voir la vidéo","Watch video")} ↗</a>
+          <p><a target="_blank" rel="noopener noreferrer" title={t("Ouvre un nouvel onglet", "Opens in a new tab")} href="https://www.youtube.com/watch?v=vPJeupeIjw4">{t("Mon journal vidéo","My video diary")} ↗</a></p>
         </div>
       </div>
     </>}
@@ -97,7 +97,7 @@ export default function Gallery({route,fr}: {route:string,fr:boolean}) {
         <div className="pc-row"><a href={item.url}>{t("Essayer","Live demo")} ↗</a>
         {item.githubUrl && <a href={item.githubUrl}>GitHub ↗</a>}</div>
       </article>)}
-      <a href="https://www.youtube.com/watch?v=PgBqj90q0TA">Quantum Pulse · {t("Réalisation","Making of")} ↗</a>
+      <a target="_blank" rel="noopener noreferrer" title={t("Ouvre un nouvel onglet", "Opens in a new tab")} href="https://www.youtube.com/watch?v=PgBqj90q0TA">Quantum Pulse · {t("Réalisation","Making of")} ↗</a>
     </div>}
     {route==="/figma" && <div className="pc-grid">
       {figmaProjects.map((item,i) => <article key={item.id}>
@@ -124,7 +124,7 @@ export default function Gallery({route,fr}: {route:string,fr:boolean}) {
       </article>)}
     </div>}
     {route==="/ecommerce" && <>
-      <div className="pc-row"><a href="https://www.youtube.com/watch?v=g6cuu6isGGc">{t("Développement produit en Chine","Product development in China")} ↗</a>
+      <div className="pc-row"><a target="_blank" rel="noopener noreferrer" title={t("Ouvre un nouvel onglet", "Opens in a new tab")} href="https://www.youtube.com/watch?v=g6cuu6isGGc">{t("Développement produit en Chine","Product development in China")} ↗</a>
         <Link to={"/work/madarc-sport"+suffix}>Madarc Sport ↗</Link></div>
       <div className="pc-products">{ecommerceProducts.map((item,i) =>
         <a key={item.asin} href={item.url}><img loading="lazy" src={item.imageUrl.replace(/images\/W\/[^/]+\//,"images/")} alt=""/>{products[i]} ↗</a>)}</div>
