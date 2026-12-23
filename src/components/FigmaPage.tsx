@@ -55,7 +55,7 @@ export function FigmaPage() {
           <img className="brand-logo" src={brandLogoUrl} alt="" />
           Pixels-Creator
         </Link>
-        <a className="button secondary" href="/#figma">
+        <a className="button secondary" href="/#work">
           Back to portfolio
         </a>
       </nav>

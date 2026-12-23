@@ -18,7 +18,7 @@ export function FigmaSection() {
       />
       <div>
         <span className="eyebrow">Design & prototyping</span>
-        <h2 id="figma-title">Ux / Ui design</h2>
+        <h2 id="figma-title">UX/UI design</h2>
       </div>
       <Link className="button primary" to="/figma">
         Figma

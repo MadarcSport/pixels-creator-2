@@ -22,7 +22,7 @@ export function ThreeJsPage() {
           />
           Pixels-Creator
         </a>
-        <a className="button secondary" href="/#featured-project">
+        <a className="button secondary" href="/#work">
           <span aria-hidden="true">←</span> Back to portfolio
         </a>
       </nav>

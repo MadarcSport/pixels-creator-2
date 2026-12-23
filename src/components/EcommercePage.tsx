@@ -7,7 +7,7 @@ export function EcommercePage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const previousTitle = document.title;
-    document.title = "Ecommerce | Pixels-Creator";
+    document.title = "E-commerce | Pixels-Creator";
     return () => {
       document.title = previousTitle;
     };
@@ -24,7 +24,7 @@ export function EcommercePage() {
           />
           Pixels-Creator
         </a>
-        <a className="button secondary" href="/#ecommerce">
+        <a className="button secondary" href="/#work">
           <span aria-hidden="true">←</span> Back to portfolio
         </a>
       </nav>

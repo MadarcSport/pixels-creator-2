@@ -13,7 +13,7 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
   const ecommerceVideoDialogRef = useRef<HTMLDialogElement>(null);
   const activeProduct = ecommerceProducts[activeProductIndex];
   const ecommerceProcessVideo = {
-    title: "Ecommerce process video",
+    title: "E-commerce process video",
     youtubeId: "Z3oNoVuX0EQ",
     bannerUrl:
       "https://res.cloudinary.com/db7i9febj/image/upload/v1795738143/ECOMMSpelicule1_1_twk8ea.png",
@@ -41,7 +41,7 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
     <div className="video-banner ecommerce-process-banner">
       <img
         src={ecommerceProcessVideo.bannerUrl}
-        alt="Ecommerce process filmstrip preview"
+        alt="E-commerce process filmstrip preview"
         loading="lazy"
       />
       <button
@@ -87,7 +87,7 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
             <img
               className="featured-project-video ecommerce-banner-image"
               src="https://res.cloudinary.com/db7i9febj/image/upload/v1795426477/BannerEcommerce001_1_eoxita.png"
-              alt="Ecommerce product design and development showcase"
+              alt="E-commerce product design and development showcase"
               loading="lazy"
             />
           ) : (
@@ -114,7 +114,7 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
                 className="carousel-arrow carousel-arrow-previous"
                 type="button"
                 onClick={() => showProduct(-1)}
-                aria-label="Show previous ecommerce product"
+                aria-label="Show previous e-commerce product"
               >
                 <span aria-hidden="true">←</span>
               </button>
@@ -122,7 +122,7 @@ export function EcommerceSection({ preview = false }: EcommerceSectionProps) {
                 className="carousel-arrow carousel-arrow-next"
                 type="button"
                 onClick={() => showProduct(1)}
-                aria-label="Show next ecommerce product"
+                aria-label="Show next e-commerce product"
               >
                 <span aria-hidden="true">→</span>
               </button>

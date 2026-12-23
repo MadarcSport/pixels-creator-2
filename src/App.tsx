@@ -18,38 +18,11 @@ const Scene3D_2 = lazy(() =>
   })),
 );
 
-// const featuredWorks = [
-//   {
-//     title: "3D Art Studies",
-//     category: "Gallery",
-//     description:
-//       "Characters, props, still-life renders, experiments, and finished 3D artworks.",
-//   },
-//   {
-//     title: "Three.js Labs",
-//     category: "Interactive",
-//     description:
-//       "WebGL scenes, realtime interactions, camera motion, particles, and browser demos.",
-//   },
-//   {
-//     title: "Shader Materials",
-//     category: "Research",
-//     description:
-//       "Procedural surfaces, matcaps, gradients, displacement tests, and lighting studies.",
-//   },
-//   {
-//     title: "Ecommerce Design",
-//     category: "Product",
-//     description:
-//       "Item cards, campaign visuals, product configurators, and checkout presentation ideas.",
-//   },
-// ];
-
 const dailyLifeVideo = {
   title: "Daily life video diary",
   youtubeId: "vPJeupeIjw4",
   description:
-    "A personal video moment that can introduce your lifestyle, references, mood, and creative rhythm.",
+    "A look at my daily life.",
 };
 
 function App() {
@@ -70,7 +43,7 @@ function App() {
   return (
     <div className="app">
       <nav className="site-nav" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="Portfolio home">
+        <a className="brand" href="/" aria-label="Portfolio home">
           <img className="brand-logo" src={brandLogoUrl} alt="" />
           Pixels-Creator
         </a>
@@ -96,13 +69,13 @@ function App() {
             My stack
           </a>
           <a href="#ecommerce" onClick={() => setIsMobileMenuOpen(false)}>
-            Ecommerce
+            E-commerce
           </a>
           <a
             href="#featured-project"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            Threejs
+            Three.js
           </a>
           <a href="#figma" onClick={() => setIsMobileMenuOpen(false)}>
             Figma
@@ -130,16 +103,8 @@ function App() {
       </div>
 
       <header className="identity-heading">
-        {/* <h1>Marc TOUBIA</h1> */}
-        <p>Where ideas take shape</p>
-        <h2>
-          Creative Studio, <br />
-          React, interactive 3D websites, <br />& Branding visuals.
-        </h2>
-        {/* <h2>
-          React development, <br />
-          interactive 3D to create websites, <br />& ecommerce visuals.
-        </h2> */}
+        <p>Creative Lab</p>
+        <h2>Experiments in 3D,<br /> interaction and design.</h2>
       </header>
 
       <div className="video-banner">
